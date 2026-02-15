@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaxInsure — System Diagram</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --blue:   #1A6FE8;
+  --blue2:  #0A4DB5;
+  --orange: #E85A1A;
+  --orange2:#C0420D;
+  --navy:   #060C1A;
+  --navy2:  #0D1628;
+  --white:  #F0EFED;
+  --mist:   #6B7A9A;
+  --gold:   #C9A84C;
+}
+
+body {
+  background: var(--navy);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── BACKGROUND ── */
+.bg {
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 20%, rgba(26,111,232,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 75%, rgba(232,90,26,0.10) 0%, transparent 60%),
+    var(--navy);
+}
+
+.grid-lines {
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* ── WRAPPER ── */
+.wrap {
+  position: relative; z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 32px 80px;
+}
+
+/* ── HEADER ── */
+.header {
+  text-align: center;
+  margin-bottom: 64px;
+  animation: fadeDown 0.7s ease both;
+}
+
+.logo-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.logo-shield {
+  width: 48px; height: 52px;
+  position: relative;
+}
+
+.shield-svg { width: 100%; height: 100%; }
+
+.logo-text {
+  font-family: 'Syne', sans-serif;
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--blue);
+}
+.logo-text span { color: var(--orange); }
+
+.header-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--mist);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.header-sub {
+  font-size: 13px;
+  color: var(--mist);
+  letter-spacing: 1px;
+}
+
+/* ── DIAGRAM CONTAINER ── */
+.diagram {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── ROW LAYOUTS ── */
+.row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+/* ── USER LAYER ── */
+.user-layer {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 0;
+  animation: fadeUp 0.6s ease 0.1s both;
+}
+
+.user-type {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 28px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  transition: all 0.3s;
+  cursor: default;
+  min-width: 140px;
+}
+
+.user-type:hover {
+  background: rgba(26,111,232,0.1);
+  border-color: rgba(26,111,232,0.3);
+  transform: translateY(-4px);
+}
+
+.user-icon { font-size: 32px; }
+.user-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.5px;
+}
+.user-sub { font-size: 11px; color: var(--mist); text-align: center; }
+
+/* ── ARROWS ── */
+.arrow-down {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 48px;
+  position: relative;
+}
+
+.arrow-line {
+  width: 2px;
+  height: 32px;
+  background: linear-gradient(180deg, rgba(26,111,232,0.6), rgba(26,111,232,0.1));
+  position: relative;
+}
+
+.arrow-line::after {
+  content: '';
+  position: absolute;
+  bottom: -6px; left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: rgba(26,111,232,0.6);
+}
+
+.arrow-down-orange .arrow-line {
+  background: linear-gradient(180deg, rgba(232,90,26,0.6), rgba(232,90,26,0.1));
+}
+.arrow-down-orange .arrow-line::after {
+  border-top-color: rgba(232,90,26,0.6);
+}
+
+/* ── PLATFORM CORE ── */
+.platform-core {
+  background: linear-gradient(135deg, rgba(26,111,232,0.12) 0%, rgba(13,22,40,0.8) 50%, rgba(232,90,26,0.08) 100%);
+  border: 1px solid rgba(26,111,232,0.25);
+  border-radius: 24px;
+  padding: 36px 40px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp 0.6s ease 0.2s both;
+}
+
+.platform-core::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--orange));
+  border-radius: 24px 24px 0 0;
+}
+
+.platform-title {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.platform-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.platform-desc {
+  font-size: 12px;
+  color: var(--mist);
+  letter-spacing: 1px;
+}
+
+/* ── MODULES GRID ── */
+.modules-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.module {
+  padding: 18px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.07);
+  background: rgba(255,255,255,0.03);
+  transition: all 0.3s;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+.module::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  border-radius: 14px 14px 0 0;
+  transition: opacity 0.3s;
+  opacity: 0.7;
+}
+
+.module:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.06);
+}
+
+.module:hover::before { opacity: 1; }
+
+.m-blue::before  { background: var(--blue); }
+.m-orange::before { background: var(--orange); }
+.m-gold::before  { background: var(--gold); }
+.m-green::before { background: #2ECC71; }
+.m-purple::before { background: #9B59B6; }
+.m-teal::before  { background: #1ABC9C; }
+.m-cyan::before  { background: #00BCD4; }
+
+.module-icon { font-size: 24px; margin-bottom: 10px; display: block; }
+.module-num  {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; color: var(--mist);
+  margin-bottom: 4px; letter-spacing: 1px;
+}
+.module-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px; font-weight: 700;
+  color: var(--white); margin-bottom: 6px;
+  line-height: 1.3;
+}
+.module-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.tag {
+  font-size: 9px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.06);
+  color: var(--mist);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* ── RECORD HIGHLIGHT ── */
+.record-highlight {
+  background: rgba(201,168,76,0.07);
+  border: 1px solid rgba(201,168,76,0.2);
+  border-radius: 14px;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.record-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.record-items {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.record-item {
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--white);
+  white-space: nowrap;
+}
+
+/* ── AI ENGINE ── */
+.ai-engine {
+  background: linear-gradient(135deg, rgba(232,90,26,0.12), rgba(13,22,40,0.9));
+  border: 1px solid rgba(232,90,26,0.25);
+  border-radius: 20px;
+  padding: 28px 32px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp 0.6s ease 0.35s both;
+  margin-top: 0;
+}
+
+.ai-engine::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--orange), transparent);
+}
+
+.ai-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ai-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--orange);
+  white-space: nowrap;
+  min-width: 140px;
+}
+
+.ai-components {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.ai-comp {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(232,90,26,0.2);
+  transition: all 0.3s;
+}
+
+.ai-comp:hover {
+  background: rgba(232,90,26,0.1);
+  border-color: rgba(232,90,26,0.4);
+  transform: translateY(-2px);
+}
+
+.ai-comp-icon { font-size: 18px; }
+.ai-comp-name { font-size: 12px; font-weight: 500; color: var(--white); }
+
+/* ── DATA FLOW ── */
+.data-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  animation: fadeUp 0.6s ease 0.5s both;
+}
+
+.data-box {
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.07);
+  background: rgba(255,255,255,0.02);
+  transition: all 0.3s;
+}
+
+.data-box:hover {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.12);
+}
+
+.data-box-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.data-box-items { display: flex; flex-direction: column; gap: 6px; }
+.data-item {
+  font-size: 11px;
+  color: var(--mist);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.data-dot {
+  width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0;
+}
+
+/* ── INSURER LAYER ── */
+.insurer-layer {
+  display: flex;
+  justify-content: center;
+  animation: fadeUp 0.6s ease 0.6s both;
+}
+
+.insurer-box {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 36px;
+  background: linear-gradient(135deg, rgba(26,111,232,0.1), rgba(13,22,40,0.8));
+  border: 1px solid rgba(26,111,232,0.2);
+  border-radius: 18px;
+  transition: all 0.3s;
+}
+
+.insurer-box:hover {
+  background: rgba(26,111,232,0.12);
+  border-color: rgba(26,111,232,0.35);
+}
+
+.insurer-icon { font-size: 32px; }
+.insurer-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px; font-weight: 800; color: var(--white);
+}
+.insurer-sub { font-size: 12px; color: var(--mist); }
+
+.insurer-outputs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.insurer-out {
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  border: 1px solid rgba(26,111,232,0.3);
+  background: rgba(26,111,232,0.08);
+  color: var(--blue);
+  font-weight: 500;
+}
+
+/* ── SECTION LABELS ── */
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--mist);
+  text-align: center;
+  margin: 6px 0;
+}
+
+/* ── LEGEND ── */
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 48px;
+  flex-wrap: wrap;
+  animation: fadeUp 0.6s ease 0.7s both;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--mist);
+}
+
+.legend-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+}
+
+/* ── FLOW CONNECTORS ── */
+.connector {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0;
+}
+
+.conn-line {
+  width: 1px;
+  height: 32px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.15), rgba(255,255,255,0.03));
+  position: relative;
+}
+
+.conn-line.blue-line {
+  background: linear-gradient(180deg, rgba(26,111,232,0.5), rgba(26,111,232,0.05));
+}
+
+.conn-line.orange-line {
+  background: linear-gradient(180deg, rgba(232,90,26,0.5), rgba(232,90,26,0.05));
+}
+
+.conn-line::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top: 6px solid rgba(255,255,255,0.15);
+}
+
+.conn-line.blue-line::after { border-top-color: rgba(26,111,232,0.5); }
+.conn-line.orange-line::after { border-top-color: rgba(232,90,26,0.5); }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown {
+  from { opacity:0; transform: translateY(-20px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(24px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.pulse { animation: pulse 2.5s ease infinite; }
+
+/* ── CHAT CALLOUT ── */
+.chat-callout {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.chat-bubble {
+  flex: 1;
+  min-width: 220px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  font-size: 12px;
+  color: var(--mist);
+  line-height: 1.6;
+  position: relative;
+}
+
+.chat-bubble strong {
+  display: block;
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.chat-bubble.record { border-color: rgba(26,111,232,0.25); background: rgba(26,111,232,0.06); }
+.chat-bubble.record strong { color: var(--blue); }
+.chat-bubble.general { border-color: rgba(232,90,26,0.25); background: rgba(232,90,26,0.06); }
+.chat-bubble.general strong { color: var(--orange); }
+
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="grid-lines"></div>
+
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-row">
+     <img src="./logo.png" alt="MaxInsure Logo" class="shield-svg" 
+     style="width:200px;">
+
+    </div>
+    <div class="header-title">System Architecture Diagram</div>
+    <div class="header-sub">AI-Powered Insurance Lifecycle Management Platform</div>
+  </div>
+
+  <!-- DIAGRAM -->
+  <div class="diagram">
+
+    <!-- USER LAYER -->
+    <div class="section-label">Users</div>
+    <div class="user-layer">
+      <div class="user-type">
+        <div class="user-icon">👤</div>
+        <div class="user-label">Individual</div>
+        <div class="user-sub">Personal policies<br>& life insurance</div>
+      </div>
+      <div class="user-type">
+        <div class="user-icon">🏢</div>
+        <div class="user-label">Company</div>
+        <div class="user-sub">SME & corporate<br>multi-policy management</div>
+      </div>
+      <div class="user-type">
+        <div class="user-icon">👥</div>
+        <div class="user-label">Group</div>
+        <div class="user-sub">Cooperative, family<br>& association plans</div>
+      </div>
+    </div>
+
+    <!-- CONNECTOR -->
+    <div class="connector"><div class="conn-line blue-line"></div></div>
+    <div class="section-label">Registration → Insurance Records</div>
+    <div class="connector"><div class="conn-line blue-line"></div></div>
+
+    <!-- PLATFORM CORE -->
+    <div class="platform-core">
+      <div class="platform-title">
+        <div class="platform-name">MaxInsure Platform</div>
+        <div class="platform-desc">One record per policy · Each record has its own AI chat · Full lifecycle managed</div>
+      </div>
+
+      <!-- 7 MODULES -->
+      <div class="modules-grid">
+
+        <div class="module m-blue">
+          <span class="module-icon">💬</span>
+          <div class="module-num">MODULE 01</div>
+          <div class="module-name">AI Chat Advisor</div>
+          <div class="module-tags">
+            <span class="tag">Record Chat</span>
+            <span class="tag">General Chat</span>
+            <span class="tag">Policy-Aware</span>
+          </div>
+        </div>
+
+        <div class="module m-green">
+          <span class="module-icon">📋</span>
+          <div class="module-num">MODULE 02</div>
+          <div class="module-name">Policy Management</div>
+          <div class="module-tags">
+            <span class="tag">Doc Upload</span>
+            <span class="tag">AI Breakdown</span>
+            <span class="tag">Health Score</span>
+          </div>
+        </div>
+
+        <div class="module m-orange">
+          <span class="module-icon">✅</span>
+          <div class="module-num">MODULE 03</div>
+          <div class="module-name">Claims Verification</div>
+          <div class="module-tags">
+            <span class="tag">Coverage Check</span>
+            <span class="tag">Doc Checklist</span>
+            <span class="tag">Payout Est.</span>
+          </div>
+        </div>
+
+        <div class="module m-gold">
+          <span class="module-icon">📊</span>
+          <div class="module-num">MODULE 04</div>
+          <div class="module-name">Risk Calculator</div>
+          <div class="module-tags">
+            <span class="tag">Score 0–100</span>
+            <span class="tag">6 Factors</span>
+            <span class="tag">Auto-updates</span>
+          </div>
+        </div>
+
+        <div class="module m-purple">
+          <span class="module-icon">💰</span>
+          <div class="module-num">MODULE 05</div>
+          <div class="module-name">Deductible & Premium Monitor</div>
+          <div class="module-tags">
+            <span class="tag">Tracker</span>
+            <span class="tag">Reminders</span>
+            <span class="tag">Lapse Alert</span>
+          </div>
+        </div>
+
+        <div class="module m-teal">
+          <span class="module-icon">👥</span>
+          <div class="module-num">MODULE 06</div>
+          <div class="module-name">Nominee Manager</div>
+          <div class="module-tags">
+            <span class="tag">Multi-nominee</span>
+            <span class="tag">% Split</span>
+            <span class="tag">Audit Trail</span>
+          </div>
+        </div>
+
+        <div class="module m-cyan" style="grid-column: span 2;">
+          <span class="module-icon">🎓</span>
+          <div class="module-num">MODULE 07</div>
+          <div class="module-name">AI Education Hub</div>
+          <div class="module-tags">
+            <span class="tag">Ask Anything</span>
+            <span class="tag">Glossary</span>
+            <span class="tag">Lessons</span>
+            <span class="tag">Quiz Mode</span>
+            <span class="tag">No Login Required</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- INSURANCE RECORD -->
+      <div class="record-highlight">
+        <div class="record-label">📁 Insurance Record</div>
+        <div class="record-items">
+          <span class="record-item">📄 Policy Docs</span>
+          <span class="record-item">💬 Own AI Chat</span>
+          <span class="record-item">⚠️ Claims History</span>
+          <span class="record-item">👤 Nominees</span>
+          <span class="record-item">💰 Deductibles</span>
+          <span class="record-item">🔔 Reminders</span>
+          <span class="record-item">📊 Risk Score</span>
+          <span class="record-item">❤️ Health Score</span>
+        </div>
+      </div>
+
+      <!-- CHAT TYPES CALLOUT -->
+      <div class="chat-callout">
+        <div class="chat-bubble record">
+          <strong>🔵 Record Chat (Per Policy)</strong>
+          AI pre-loaded with full policy context — documents, claims, deductibles, nominees. User asks "Am I covered for fire?" and gets a specific answer from their actual policy.
+        </div>
+        <div class="chat-bubble general">
+          <strong>🟠 General Research Chat (Open)</strong>
+          Standalone AI chat not attached to any record. User asks any insurance question freely — terminology, comparisons, regulations — without affecting any record.
+        </div>
+      </div>
+    </div>
+
+    <!-- CONNECTOR -->
+    <div class="connector"><div class="conn-line orange-line"></div></div>
+    <div class="section-label">AI Engine Layer</div>
+    <div class="connector"><div class="conn-line orange-line"></div></div>
+
+    <!-- AI ENGINE -->
+    <div class="ai-engine">
+      <div class="ai-row">
+        <div class="ai-label">🤖 AI Engine</div>
+        <div class="ai-components">
+          <div class="ai-comp">
+            <span class="ai-comp-icon">💬</span>
+            <span class="ai-comp-name">Language Model<br><small style="color:var(--mist);font-size:10px">Claude / GPT API</small></span>
+          </div>
+          <div class="ai-comp">
+            <span class="ai-comp-icon">📄</span>
+            <span class="ai-comp-name">Document Reader<br><small style="color:var(--mist);font-size:10px">PDF Parser + AI</small></span>
+          </div>
+          <div class="ai-comp">
+            <span class="ai-comp-icon">📊</span>
+            <span class="ai-comp-name">Risk Engine<br><small style="color:var(--mist);font-size:10px">Weighted Formula</small></span>
+          </div>
+          <div class="ai-comp">
+            <span class="ai-comp-icon">🚨</span>
+            <span class="ai-comp-name">Fraud Detector<br><small style="color:var(--mist);font-size:10px">Pattern Signals</small></span>
+          </div>
+          <div class="ai-comp">
+            <span class="ai-comp-icon">🔔</span>
+            <span class="ai-comp-name">Reminder Scheduler<br><small style="color:var(--mist);font-size:10px">Cron + SMS/Email</small></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONNECTOR -->
+    <div class="connector"><div class="conn-line"></div></div>
+    <div class="section-label">Data & Integrations</div>
+    <div class="connector"><div class="conn-line"></div></div>
+
+    <!-- DATA ROW -->
+    <div class="data-row">
+      <div class="data-box">
+        <div class="data-box-title" style="color:var(--blue)">
+          <span>🗄️</span> Database
+        </div>
+        <div class="data-box-items">
+          <div class="data-item"><div class="data-dot" style="background:var(--blue)"></div>users</div>
+          <div class="data-item"><div class="data-dot" style="background:var(--blue)"></div>insurance_records</div>
+          <div class="data-item"><div class="data-dot" style="background:var(--blue)"></div>record_documents</div>
+          <div class="data-item"><div class="data-dot" style="background:var(--blue)"></div>nominees</div>
+          <div class="data-item"><div class="data-dot" style="background:var(--blue)"></div>claims</div>
+          <div class="data-item"><div class="data-dot" style="background:var(--blue)"></div>chat_sessions + messages</div>
+          <div class="data-item"><div class="data-dot" style="background:var(--blue)"></div>reminders</div>
+        </div>
+      </div>
+
+      <div class="data-box">
+        <div class="data-box-title" style="color:var(--gold)">
+          <span>☁️</span> Infrastructure
+        </div>
+        <div class="data-box-items">
+          <div class="data-item"><div class="data-dot" style="background:var(--gold)"></div>React.js Frontend</div>
+          <div class="data-item"><div class="data-dot" style="background:var(--gold)"></div>Node.js / Express API</div>
+          <div class="data-item"><div class="data-dot" style="background:var(--gold)"></div>PostgreSQL Database</div>
+          <div class="data-item"><div class="data-dot" style="background:var(--gold)"></div>AWS S3 File Storage</div>
+          <div class="data-item"><div class="data-dot" style="background:var(--gold)"></div>JWT + OTP Auth</div>
+          <div class="data-item"><div class="data-dot" style="background:var(--gold)"></div>Twilio SMS / Email</div>
+          <div class="data-item"><div class="data-dot" style="background:var(--gold)"></div>Vercel + Railway Deploy</div>
+        </div>
+      </div>
+
+      <div class="data-box">
+        <div class="data-box-title" style="color:var(--orange)">
+          <span>📤</span> Outputs to Insurer
+        </div>
+        <div class="data-box-items">
+          <div class="data-item"><div class="data-dot" style="background:var(--orange)"></div>Risk Score per applicant</div>
+          <div class="data-item"><div class="data-dot" style="background:var(--orange)"></div>Underwriting Summary</div>
+          <div class="data-item"><div class="data-dot" style="background:var(--orange)"></div>Fraud detection signals</div>
+          <div class="data-item"><div class="data-dot" style="background:var(--orange)"></div>Pre-qualified leads</div>
+          <div class="data-item"><div class="data-dot" style="background:var(--orange)"></div>Policy lapse predictions</div>
+          <div class="data-item"><div class="data-dot" style="background:var(--orange)"></div>Market risk data</div>
+          <div class="data-item"><div class="data-dot" style="background:var(--orange)"></div>Claims validation data</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONNECTOR -->
+    <div class="connector"><div class="conn-line blue-line"></div></div>
+    <div class="section-label">Insurer</div>
+    <div class="connector"><div class="conn-line blue-line"></div></div>
+
+    <!-- INSURER -->
+    <div class="insurer-layer">
+      <div class="insurer-box">
+        <div class="insurer-icon">🏦</div>
+        <div>
+          <div class="insurer-name">Heirs Insurance</div>
+          <div class="insurer-sub">Digital acquisition · Retention engine · Underwriting intelligence</div>
+        </div>
+        <div class="insurer-outputs">
+          <span class="insurer-out">Lower Lapse Rate</span>
+          <span class="insurer-out">Reduced Agent Cost</span>
+          <span class="insurer-out">Fraud Detection</span>
+          <span class="insurer-out">SME Penetration</span>
+          <span class="insurer-out">Smart Underwriting</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- LEGEND -->
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--blue)"></div>
+      Data & Protection Layer
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--orange)"></div>
+      AI & Intelligence Layer
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--gold)"></div>
+      Infrastructure & Storage
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#2ECC71"></div>
+      User-Facing Modules
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
